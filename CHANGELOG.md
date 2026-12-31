@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [3.0.0](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/compare/v2.0.2...v3.0.0) (2026-12-31)
+
+### ⚠ BREAKING CHANGES
+
+* the role no longer runs rpi-eeprom-update, stages an EEPROM
+  update or flags a reboot for one. Stage updates with rpi-eeprom-update -a
+  outside this role.
+
+### Features
+
+* stop checking for and staging EEPROM updates ([0ef6669](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/commit/0ef66699791ba8afd9afd47a96e918ee60780567))
+
 ## [2.0.2](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/compare/v2.0.1...v2.0.2) (2026-12-31)
 
 ### Bug Fixes
