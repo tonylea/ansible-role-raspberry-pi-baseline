@@ -66,30 +66,18 @@
     - Restart journald
     - Move the journal onto disk
 
-- name: Check whether the apt module can run in check mode
-  ansible.builtin.command:
-    argv:
-      - "{{ ansible_python.executable }}"
-      - -c
-      - import apt
-  register: raspberry_pi_baseline_apt_module
-  check_mode: false
-  changed_when: false
-  failed_when: false
-  when: raspberry_pi_baseline_on_pi
-
 - name: Refresh the package lists
   ansible.builtin.apt:
     update_cache: true
     cache_valid_time: 3600
   check_mode: false
-  when: raspberry_pi_baseline_on_pi and (not ansible_check_mode or raspberry_pi_baseline_apt_module.rc == 0)
+  when: raspberry_pi_baseline_on_pi
 
 - name: Install the EEPROM updater
   ansible.builtin.apt:
     name: rpi-eeprom
     state: present
-  when: raspberry_pi_baseline_on_pi and (not ansible_check_mode or raspberry_pi_baseline_apt_module.rc == 0)
+  when: raspberry_pi_baseline_on_pi
 
 - name: Look for the EEPROM updater
   ansible.builtin.stat:
