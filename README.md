@@ -26,7 +26,10 @@ Tested on Raspberry Pi OS trixie (Debian 13).
 
 Tests run with Molecule in a Debian trixie container running systemd, set up with Pi OS's default `config.txt`.
 They check the real `config.txt`, the swap setting, and that journald keeps the journal on disk despite Pi OS's RAM-only default.
-A container has no Pi firmware, so the EEPROM tasks are only checked to be skipped there; their effect is checked on real Pis.
+Before the real run, CI dry-runs the role (`--check`) on the fresh container, so a dry run that fails breaks the build.
+The role refreshes apt's package lists first, because a dry run on a fresh host cannot find packages without them.
+A container has no Pi firmware, so the EEPROM tasks are only checked to be skipped there.
+The Pi-only tasks are covered by reading the code, and their effect is checked on real Pis.
 
 ```sh
 pip install -r requirements-test.txt
