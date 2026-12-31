@@ -1,6 +1,6 @@
 {
   "name": "ansible-role-raspberry-pi-baseline",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Raspberry Pi OS settings for wired, swap-free nodes",
   "private": true,
   "repository": {

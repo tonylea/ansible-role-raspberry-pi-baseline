@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.0.1](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/compare/v2.0.0...v2.0.1) (2026-12-31)
+
+### Bug Fixes
+
+* probe for python3-apt before installing the EEPROM updater in a dry run ([02822ba](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/commit/02822ba674740fd8a10bec72e77fb08a542c80ff))
+* refresh the package lists in a dry run so a fresh host can find its packages ([5bc4f0b](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/commit/5bc4f0b80e29261faabfbc1455c486fe5021955c))
+* refresh the package lists in real runs too so a fresh Pi can find rpi-eeprom ([dfa0619](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/commit/dfa06194d73a534c762650afbcf3527836cc8054))
+* skip EEPROM tasks in a dry run until the updater is really installed ([fa863c2](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/commit/fa863c272338681adc72b46f36a9c3cb2426a92b))
+* wrap the EEPROM updater condition to satisfy the line length limit ([fe61553](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/commit/fe6155352588df453dee24a67971d13fb54b9ee1))
+
+### Documentation
+
+* describe the dry run and package list refresh in the testing section ([1d54d7b](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/commit/1d54d7b59295199e64e1214fd5b32f5211204d04))
+* say that real and dry runs both refresh the package lists ([7c93098](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/commit/7c930988bfa6377637209437c2e934264e29c3f4))
+* say the package list refresh happens on a Pi before the EEPROM updater installs ([16ab643](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/commit/16ab643ef139e0057eb94d33cf685a80c3a3e680))
+
 ## [2.0.0](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/compare/v1.0.1...v2.0.0) (2026-11-10)
 
 ### ⚠ BREAKING CHANGES
