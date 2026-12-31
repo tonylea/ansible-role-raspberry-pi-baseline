@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [2.0.2](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/compare/v2.0.1...v2.0.2) (2026-12-31)
+
+### Bug Fixes
+
+* stop skipping package tasks in a dry run on a node without python3-apt ([cbed55e](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/commit/cbed55e7c09f209a9f32b02c8533a3c4db9cfedb))
+
 ## [2.0.1](https://github.com/tonylea/ansible-role-raspberry-pi-baseline/compare/v2.0.0...v2.0.1) (2026-12-31)
 
 ### Bug Fixes
