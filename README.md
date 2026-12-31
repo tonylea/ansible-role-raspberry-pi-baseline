@@ -6,7 +6,8 @@ Raspberry Pi OS settings for wired, swap-free nodes:
 - No swap, through Pi OS's own swap manager (`rpi-swap`).
 - The journal kept on disk across reboots.
   Pi OS keeps it in RAM only.
-- EEPROM firmware kept current: updates are staged and applied at the next boot.
+- The EEPROM updater installed, with its boot service enabled to apply an update once something has staged it.
+  The role does not check for or stage updates.
 
 The role never reboots.
 When a change needs one, it creates `/run/reboot-required`.
