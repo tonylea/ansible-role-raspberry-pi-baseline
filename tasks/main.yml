@@ -94,19 +94,3 @@
     name: rpi-eeprom-update
     enabled: true
   when: raspberry_pi_baseline_eeprom_updater_installed
-
-- name: Check for an EEPROM update
-  ansible.builtin.command: rpi-eeprom-update
-  register: raspberry_pi_baseline_eeprom
-  changed_when: false
-  failed_when: raspberry_pi_baseline_eeprom.rc not in [0, 1]
-  check_mode: false
-  when: raspberry_pi_baseline_eeprom_updater_installed
-
-# A staged update waits in /boot/firmware until the next boot applies it.
-- name: Stage the EEPROM update
-  ansible.builtin.command:
-    cmd: rpi-eeprom-update -a
-    creates: /boot/firmware/pieeprom.upd
-  when: raspberry_pi_baseline_eeprom_updater_installed and (raspberry_pi_baseline_eeprom.rc | default(0)) == 1
-  notify: Flag that a reboot is needed
