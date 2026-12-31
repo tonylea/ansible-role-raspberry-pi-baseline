@@ -66,29 +66,59 @@
     - Restart journald
     - Move the journal onto disk
 
+- name: Check whether the apt module can run in check mode
+  ansible.builtin.command:
+    argv:
+      - "{{ ansible_python.executable }}"
+      - -c
+      - import apt
+  register: raspberry_pi_baseline_apt_module
+  check_mode: false
+  changed_when: false
+  failed_when: false
+  when: raspberry_pi_baseline_on_pi
+
+- name: Refresh the package lists
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  check_mode: false
+  when: raspberry_pi_baseline_on_pi and (not ansible_check_mode or raspberry_pi_baseline_apt_module.rc == 0)
+
 - name: Install the EEPROM updater
   ansible.builtin.apt:
     name: rpi-eeprom
     state: present
+  when: raspberry_pi_baseline_on_pi and (not ansible_check_mode or raspberry_pi_baseline_apt_module.rc == 0)
+
+- name: Look for the EEPROM updater
+  ansible.builtin.stat:
+    path: /usr/bin/rpi-eeprom-update
+  register: raspberry_pi_baseline_eeprom_updater
   when: raspberry_pi_baseline_on_pi
+
+- name: Work out whether the EEPROM updater is installed
+  ansible.builtin.set_fact:
+    raspberry_pi_baseline_eeprom_updater_installed: "{{ raspberry_pi_baseline_on_pi and raspberry_pi_baseline_eeprom_updater.stat.exists }}"
 
 - name: Apply staged EEPROM updates at boot
   ansible.builtin.systemd_service:
     name: rpi-eeprom-update
     enabled: true
-  when: raspberry_pi_baseline_on_pi
+  when: raspberry_pi_baseline_eeprom_updater_installed
 
 - name: Check for an EEPROM update
   ansible.builtin.command: rpi-eeprom-update
   register: raspberry_pi_baseline_eeprom
   changed_when: false
   failed_when: raspberry_pi_baseline_eeprom.rc not in [0, 1]
-  when: raspberry_pi_baseline_on_pi
+  check_mode: false
+  when: raspberry_pi_baseline_eeprom_updater_installed
 
 # A staged update waits in /boot/firmware until the next boot applies it.
 - name: Stage the EEPROM update
   ansible.builtin.command:
     cmd: rpi-eeprom-update -a
     creates: /boot/firmware/pieeprom.upd
-  when: raspberry_pi_baseline_on_pi and raspberry_pi_baseline_eeprom.rc == 1
+  when: raspberry_pi_baseline_eeprom_updater_installed and (raspberry_pi_baseline_eeprom.rc | default(0)) == 1
   notify: Flag that a reboot is needed
